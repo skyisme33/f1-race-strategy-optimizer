@@ -1,0 +1,189 @@
+/* =========================
+   GLOBAL THEME
+========================= */
+
+.stApp {
+    background-color: #0b0f19;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================
+   F1 BACKGROUND ANIMATION
+========================= */
+
+.stApp {
+    position: relative;
+}
+
+/* Moving vertical telemetry lines */
+.stApp::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.08) 0px,
+        rgba(255, 0, 0, 0.08) 2px,
+        transparent 2px,
+        transparent 100px
+    );
+
+    animation: moveLines 6s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Glow overlay */
+.stApp::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(
+        circle at 30% 20%,
+        rgba(255, 0, 0, 0.08),
+        transparent 60%
+    );
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Animation */
+@keyframes moveLines {
+    from { transform: translateX(0); }
+    to { transform: translateX(100px); }
+}
+
+/* =========================
+   CONTENT LAYER FIX
+========================= */
+
+.stApp > div {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   KPI CARDS
+========================= */
+
+.kpi-card {
+    background: linear-gradient(145deg, #151922, #0d1117);
+    padding: 20px;
+    border-radius: 14px;
+    position: relative;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Gradient border */
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 2px;
+
+    background: linear-gradient(90deg, #ff2800, #00ffc6);
+
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.kpi-title {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.kpi-value {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* =========================
+   TEAM COLORS
+========================= */
+
+.redbull {
+    color: #1e5eff;
+}
+
+.ferrari {
+    color: #ff2800;
+}
+
+.mercedes {
+    color: #00d2be;
+}
+
+.mclaren {
+    color: #ff8700;
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    border-left: 4px solid #ff2800;
+    padding-left: 12px;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+section[data-testid="stSidebar"] {
+    background-color: #0d1117;
+    border-right: 1px solid #1f2633;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button[kind="primary"] {
+    background: linear-gradient(90deg, #ff2800, #ff5f1f);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+button[kind="primary"]:hover {
+    background: linear-gradient(90deg, #ff3c1a, #ff7a3d);
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}

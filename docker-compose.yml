@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  lap_predictor:
+    build:
+      context: ./app_lap_predictor
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./f1_master_dataset.csv:/app/f1_master_dataset.csv:ro
+      - ./assets:/app/assets:ro
+    restart: unless-stopped
+
+  strategy_optimizer:
+    build:
+      context: ./app_strategy_optimizer
+      dockerfile: Dockerfile
+    ports:
+      - "8502:8502"
+    volumes:
+      - ./f1_master_dataset.csv:/app/f1_master_dataset.csv:ro
+      - ./assets:/app/assets:ro
+    restart: unless-stopped
+
+  race_simulator:
+    build:
+      context: ./app_race_simulator
+      dockerfile: Dockerfile
+    ports:
+      - "8503:8503"
+    volumes:
+      - ./f1_master_dataset.csv:/app/f1_master_dataset.csv:ro
+      - ./assets:/app/assets:ro
+    restart: unless-stopped
